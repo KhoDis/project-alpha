@@ -20,6 +20,11 @@ public class PlayerCamera : MonoBehaviour
 
     private void Update()
     {
+        if (Input.GetKey(KeyCode.X))
+        {
+            return;
+        }
+
         // Get mouse input
         float mouseX = Input.GetAxisRaw("Mouse X") * Time.deltaTime * SensitivityX;
         float mouseY = Input.GetAxisRaw("Mouse Y") * Time.deltaTime * SensitivityY;

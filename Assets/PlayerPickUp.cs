@@ -17,6 +17,9 @@ public class PlayerPickUp : MonoBehaviour
 
     private GrabbableHandler _grabbableHandler;
 
+    public GameObject CubePreview;
+    public float CubeSize = 1f;
+
     private void Awake()
     {
         // Initialize the GrabbableHandler with parameters
@@ -25,6 +28,7 @@ public class PlayerPickUp : MonoBehaviour
 
     private void Update()
     {
+        HandleCore();
         HandlePickUpInput();
     }
 
@@ -35,6 +39,59 @@ public class PlayerPickUp : MonoBehaviour
         {
             _grabbableHandler.ApplyForces(ObjectGrabPointTransform);
         }
+    }
+
+    private void HandleCore()
+    {
+        // Raycast from the camera forward
+        if (!Physics.Raycast(PlayerCameraTransform.position, PlayerCameraTransform.forward, out RaycastHit hit, PickUpDistance, PickUpLayer))
+        {
+            // Raycast hit nothing, so stop rendering the cube
+            DisableCube();
+            return;
+        }
+
+        // Check if we hit a Core object
+        if (!hit.transform.TryGetComponent(out Core core))
+        {
+            // Raycast hit something but it's not a Core, so stop rendering the cube
+            DisableCube();
+            return;
+        }
+        
+        // If we're not already rendering a cube on this core, instantiate it
+        if (_currentCore != core)
+        {
+            // If we had a previous cube, destroy it
+            if (_currentCubePreview != null)
+            {
+                Destroy(_currentCubePreview);
+            }
+
+            // Instantiate the cube and assign it to the core
+            _currentCubePreview = Instantiate(CubePreview);
+            _currentCubePreview.transform.localScale = Vector3.one * CubeSize;
+            _currentCore = core;
+        }
+
+        // Update the cube's position and orientation to the hit point
+        _currentCubePreview.transform.position = hit.transform.position + hit.normal * CubeSize;
+        _currentCubePreview.transform.forward = hit.normal;
+        _currentCubePreview.transform.rotation = hit.transform.rotation;
+        _currentCubePreview.SetActive(true);  // Ensure the cube is visible
+    }
+
+    private GameObject _currentCubePreview = null;    // To keep track of the rendered cube
+    private Core _currentCore = null;          // To keep track of the current core
+
+    // Helper function to disable and reset the cube
+    private void DisableCube()
+    {
+        if (_currentCubePreview != null)
+        {
+            _currentCubePreview.SetActive(false);  // Disable the cube
+        }
+        _currentCore = null;  // Clear the reference to the current core
     }
 
     private void HandlePickUpInput()
