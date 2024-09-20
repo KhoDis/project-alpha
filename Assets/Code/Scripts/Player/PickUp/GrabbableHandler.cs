@@ -1,0 +1,53 @@
+using UnityEngine;
+
+[RequireComponent(typeof(SpringForceHandler))]
+public class GrabbableHandler : MonoBehaviour
+{
+    public Transform ObjectGrabTargetTransform;
+
+    private Grabbable _grabbable;
+    private Rigidbody _grabbedRigidbody;
+    private SpringForceHandler _springForceHandler;
+
+    private void Awake()
+    {
+        _springForceHandler = GetComponent<SpringForceHandler>();
+    }
+
+    public void GrabObject(Grabbable grabbable)
+    {
+        _grabbable = grabbable;
+        _grabbedRigidbody = grabbable.GetComponent<Rigidbody>();
+
+        _grabbedRigidbody.useGravity = false;
+        _grabbedRigidbody.drag = 10f;
+        _grabbedRigidbody.angularDrag = 5f;
+        _grabbedRigidbody.gameObject.layer = LayerMask.NameToLayer("PickUp Active");
+    }
+
+    public void DropObject()
+    {
+        if (_grabbedRigidbody == null) return;
+
+        _grabbedRigidbody.useGravity = true;
+        _grabbedRigidbody.drag = 0f;
+        _grabbedRigidbody.angularDrag = 0.05f;
+        _grabbedRigidbody.gameObject.layer = LayerMask.NameToLayer("PickUp Passive");
+
+        _grabbable = null;
+        _grabbedRigidbody = null;
+    }
+
+    public bool IsHoldingObject()
+    {
+        return _grabbedRigidbody != null;
+    }
+
+    private void FixedUpdate()
+    {
+        if (IsHoldingObject())
+        {
+            _springForceHandler.ApplyForces(_grabbedRigidbody, ObjectGrabTargetTransform);
+        }
+    }
+}
