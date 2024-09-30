@@ -2,12 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MoveCamera : MonoBehaviour
+namespace Project.Player
 {
-    public Transform cameraPosition;
-
-    void Update()
+    public class MoveCamera : MonoBehaviour
     {
-        transform.position = cameraPosition.position;
+        public Transform cameraPosition;
+
+        void Update()
+        {
+            transform.position = cameraPosition.position;
+        }
     }
 }

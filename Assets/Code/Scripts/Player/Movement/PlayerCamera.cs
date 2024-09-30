@@ -2,41 +2,44 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerCamera : MonoBehaviour
+namespace Project.Player
 {
-    public float SensitivityX = 100f;
-    public float SensitivityY = 100f;
-
-    public Transform Orientation;
-
-    private float rotationX;
-    private float rotationY;
-
-    private void Start()
+    public class PlayerCamera : MonoBehaviour
     {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-    }
+        public float SensitivityX = 100f;
+        public float SensitivityY = 100f;
 
-    private void Update()
-    {
-        if (Input.GetKey(KeyCode.X))
+        public Transform Orientation;
+
+        private float rotationX;
+        private float rotationY;
+
+        private void Start()
         {
-            return;
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
         }
 
-        // Get mouse input
-        float mouseX = Input.GetAxisRaw("Mouse X") * Time.deltaTime * SensitivityX;
-        float mouseY = Input.GetAxisRaw("Mouse Y") * Time.deltaTime * SensitivityY;
+        private void Update()
+        {
+            if (Input.GetKey(KeyCode.X))
+            {
+                return;
+            }
 
-        rotationY += mouseX;
-        rotationX -= mouseY;
+            // Get mouse input
+            float mouseX = Input.GetAxisRaw("Mouse X") * Time.deltaTime * SensitivityX;
+            float mouseY = Input.GetAxisRaw("Mouse Y") * Time.deltaTime * SensitivityY;
 
-        // Clamp vertical rotation
-        rotationX = Mathf.Clamp(rotationX, -90f, 90f);
+            rotationY += mouseX;
+            rotationX -= mouseY;
 
-        // Rotate camera and orientation
-        transform.rotation = Quaternion.Euler(rotationX, rotationY, 0);
-        Orientation.rotation = Quaternion.Euler(0, rotationY, 0);
+            // Clamp vertical rotation
+            rotationX = Mathf.Clamp(rotationX, -90f, 90f);
+
+            // Rotate camera and orientation
+            transform.rotation = Quaternion.Euler(rotationX, rotationY, 0);
+            Orientation.rotation = Quaternion.Euler(0, rotationY, 0);
+        }
     }
 }

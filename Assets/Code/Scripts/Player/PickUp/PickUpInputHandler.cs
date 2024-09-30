@@ -1,3 +1,4 @@
+using Project.Contraption;
 using UnityEngine;
 
 [RequireComponent(typeof(GrabbableHandler))]
@@ -6,7 +7,7 @@ public class PickUpInputHandler : MonoBehaviour
 {
     public float PickUpDistance = 3f;
     public Transform PlayerCameraTransform; // Raycast origin
-    public LayerMask PickUpLayer;
+    public LayerMask RaycastLayer; // Everything except the player
 
     private GrabbableHandler _grabbableHandler;
     private CubePreviewHandler _cubePreviewHandler;
@@ -19,7 +20,12 @@ public class PickUpInputHandler : MonoBehaviour
 
     private void Update()
     {
-        _cubePreviewHandler.HandlePreview(PlayerCameraTransform, PickUpDistance, PickUpLayer);
+        // Preview the attachment
+        if (_grabbableHandler.IsHoldingObject())
+        {
+            _cubePreviewHandler.HandlePreview(PlayerCameraTransform, PickUpDistance, RaycastLayer);
+        }
+
         HandlePickUpInput();
     }
 
@@ -40,12 +46,20 @@ public class PickUpInputHandler : MonoBehaviour
 
     private void TryPickUpObject()
     {
-        if (Physics.Raycast(PlayerCameraTransform.position, PlayerCameraTransform.forward, out RaycastHit hit, PickUpDistance, PickUpLayer))
-        {
-            if (hit.transform.TryGetComponent(out Grabbable grabbable))
-            {
-                _grabbableHandler.GrabObject(grabbable);
-            }
-        }
+        // Shoot a raycast
+        if (!Physics.Raycast(
+                PlayerCameraTransform.position,
+                PlayerCameraTransform.forward,
+                out RaycastHit hit,
+                PickUpDistance,
+                RaycastLayer
+            )) return;
+
+        // Extract components
+        if (!hit.collider.TryGetComponent(out Cube cube)) return;
+        if (!hit.transform.TryGetComponent(out IGrabbable grabbable)) return;
+
+        // Grab the cube
+        _grabbableHandler.GrabObject(grabbable, cube.GridPosition);
     }
 }

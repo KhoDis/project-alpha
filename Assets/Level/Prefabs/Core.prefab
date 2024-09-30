@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3775719263678234584}
   - component: {fileID: 4248074042354098844}
   - component: {fileID: 8743080169945080483}
-  - component: {fileID: 365750366955247620}
+  - component: {fileID: 5953744446795881809}
   m_Layer: 8
   m_Name: Core
   m_TagString: Untagged
@@ -147,7 +147,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ff4601414d2ddb44a17ef89708a1609, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &365750366955247620
+--- !u!114 &5953744446795881809
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -156,6 +156,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 9076204684560915192}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25e27c655fe45eb4a874736c5b5a5188, type: 3}
+  m_Script: {fileID: 11500000, guid: 56a37566e260e2742ada6da90f2751c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Weight: 1

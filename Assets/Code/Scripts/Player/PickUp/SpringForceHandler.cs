@@ -7,15 +7,15 @@ public class SpringForceHandler : MonoBehaviour
     public float RotationSpringStrength = 100f;
     public float RotationDamping = 10f;
 
-    public void ApplyForces(Rigidbody grabbedRigidbody, Transform objectGrabPoint)
+    public void ApplyForces(Rigidbody grabbedRigidbody, Transform objectGrabPoint, Vector3 offset = default)
     {
-        ApplyPositionForce(grabbedRigidbody, objectGrabPoint.position);
+        ApplyPositionForce(grabbedRigidbody, objectGrabPoint.position, offset);
         ApplyRotationTorque(grabbedRigidbody, objectGrabPoint.rotation);
     }
 
-    private void ApplyPositionForce(Rigidbody grabbedRigidbody, Vector3 targetPosition)
+    private void ApplyPositionForce(Rigidbody grabbedRigidbody, Vector3 targetPosition, Vector3 offset)
     {
-        Vector3 positionDelta = targetPosition - grabbedRigidbody.position;
+        Vector3 positionDelta = targetPosition - grabbedRigidbody.position - offset;
         Vector3 force = positionDelta * PositionSpringStrength - grabbedRigidbody.velocity * PositionDamping;
         grabbedRigidbody.AddForce(force, ForceMode.Acceleration);
     }

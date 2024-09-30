@@ -1,3 +1,4 @@
+using Project;
 using UnityEngine;
 
 [RequireComponent(typeof(SpringForceHandler))]
@@ -5,7 +6,8 @@ public class GrabbableHandler : MonoBehaviour
 {
     public Transform ObjectGrabTargetTransform;
 
-    private Grabbable _grabbable;
+    private IGrabbable _grabbable;
+    private Vector3Int _cubeGridPosition = Vector3Int.zero;
     private Rigidbody _grabbedRigidbody;
     private SpringForceHandler _springForceHandler;
 
@@ -14,10 +16,11 @@ public class GrabbableHandler : MonoBehaviour
         _springForceHandler = GetComponent<SpringForceHandler>();
     }
 
-    public void GrabObject(Grabbable grabbable)
+    public void GrabObject(IGrabbable grabbable, Vector3Int cubeGridPosition)
     {
         _grabbable = grabbable;
-        _grabbedRigidbody = grabbable.GetComponent<Rigidbody>();
+        _grabbedRigidbody = grabbable.GetRigidbody();
+        _cubeGridPosition = cubeGridPosition;
 
         _grabbedRigidbody.useGravity = false;
         _grabbedRigidbody.drag = 10f;
@@ -36,6 +39,7 @@ public class GrabbableHandler : MonoBehaviour
 
         _grabbable = null;
         _grabbedRigidbody = null;
+        _cubeGridPosition = Vector3Int.zero;
     }
 
     public bool IsHoldingObject()
@@ -47,7 +51,7 @@ public class GrabbableHandler : MonoBehaviour
     {
         if (IsHoldingObject())
         {
-            _springForceHandler.ApplyForces(_grabbedRigidbody, ObjectGrabTargetTransform);
+            _springForceHandler.ApplyForces(_grabbedRigidbody, ObjectGrabTargetTransform, (Vector3)_cubeGridPosition * Constants.CUBE_SIZE);
         }
     }
 }
