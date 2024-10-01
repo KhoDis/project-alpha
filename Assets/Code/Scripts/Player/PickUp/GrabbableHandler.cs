@@ -51,7 +51,10 @@ public class GrabbableHandler : MonoBehaviour
     {
         if (IsHoldingObject())
         {
-            _springForceHandler.ApplyForces(_grabbedRigidbody, ObjectGrabTargetTransform, (Vector3)_cubeGridPosition * Constants.CUBE_SIZE);
+            Vector3 offset = ((Vector3)_cubeGridPosition * Constants.CUBE_SIZE);
+            Vector3 rotatedOffset = ObjectGrabTargetTransform.rotation * offset;
+
+            _springForceHandler.ApplyForces(_grabbedRigidbody, ObjectGrabTargetTransform, rotatedOffset);
         }
     }
 }

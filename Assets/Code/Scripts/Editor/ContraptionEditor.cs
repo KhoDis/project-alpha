@@ -75,6 +75,10 @@ public class ContraptionEditor : Editor
                 }
             }
         }
+
+        // Draw the origin of the contraption (0,0,0) of the contraption grid as three axes
+        Handles.color = Color.red;
+        Handles.DrawSolidDisc(_contraption.transform.position, _contraption.transform.up, 0.1f);
     }
 
     private RotationAngle ShowRotationHandle(string label, RotationAngle currentAngle, Vector3 position, Vector3 axis)

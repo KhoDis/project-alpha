@@ -15,7 +15,13 @@ public class SpringForceHandler : MonoBehaviour
 
     private void ApplyPositionForce(Rigidbody grabbedRigidbody, Vector3 targetPosition, Vector3 offset)
     {
-        Vector3 positionDelta = targetPosition - grabbedRigidbody.position - offset;
+        // Draw the point of application of the spring force
+        Vector3 origin = grabbedRigidbody.position + offset;
+        Debug.DrawLine(grabbedRigidbody.position, targetPosition, Color.red, 0.1f);
+        Debug.DrawLine(grabbedRigidbody.position + offset, targetPosition, Color.blue, 0.1f);
+        Debug.DrawLine(grabbedRigidbody.position - offset, targetPosition, Color.green, 0.1f);
+        //Debug.DrawRay(origin, targetPosition - origin, Color.red, 0.1f);
+        Vector3 positionDelta = targetPosition - origin;
         Vector3 force = positionDelta * PositionSpringStrength - grabbedRigidbody.velocity * PositionDamping;
         grabbedRigidbody.AddForce(force, ForceMode.Acceleration);
     }
