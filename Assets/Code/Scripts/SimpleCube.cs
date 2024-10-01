@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using UnityEditor;
 using UnityEngine;
 
 namespace Project.Contraption
@@ -7,9 +8,13 @@ namespace Project.Contraption
     {
         protected override FaceMask AttachableFaces => FaceMask.All;
 
-        private void Awake()
+        protected override float GetWeight => 1f;
+
+        // OnDrawGizmos draw position in the grid
+        private void OnDrawGizmos()
         {
-            Debug.Log("GridPosition: " + GridPosition);
+            // Draw text at the grid position
+            Handles.Label(transform.position, GridPosition.ToString());
         }
     }
 }

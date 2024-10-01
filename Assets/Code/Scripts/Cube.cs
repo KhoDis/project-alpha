@@ -160,6 +160,7 @@ namespace Project.Contraption
         public CubeRotation Rotation { get => _rotation; set => _rotation = value; }
 
         protected abstract FaceMask AttachableFaces { get; }
+        protected abstract float GetWeight { get; }
 
         public FaceMask GetAttachableFaces()
         {

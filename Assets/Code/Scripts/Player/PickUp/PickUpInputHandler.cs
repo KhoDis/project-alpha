@@ -57,9 +57,9 @@ public class PickUpInputHandler : MonoBehaviour
 
         // Extract components
         if (!hit.collider.TryGetComponent(out Cube cube)) return;
-        if (!hit.transform.TryGetComponent(out IGrabbable grabbable)) return;
+        if (!hit.transform.TryGetComponent(out Contraption contraption)) return;
 
         // Grab the cube
-        _grabbableHandler.GrabObject(grabbable, cube.GridPosition);
+        _grabbableHandler.GrabObject(contraption, cube.GridPosition);
     }
 }

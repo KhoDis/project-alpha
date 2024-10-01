@@ -17,6 +17,7 @@ namespace Project.Contraption
         }
     }
 
+    [RequireComponent(typeof(Rigidbody))]
     public class Contraption : MonoBehaviour
     {
         public Dictionary<Vector3Int, Cube> Cubes = new(); // Grid of cubes

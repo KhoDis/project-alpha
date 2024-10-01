@@ -1,4 +1,5 @@
 using Project;
+using Project.Contraption;
 using UnityEngine;
 
 [RequireComponent(typeof(SpringForceHandler))]
@@ -6,7 +7,7 @@ public class GrabbableHandler : MonoBehaviour
 {
     public Transform ObjectGrabTargetTransform;
 
-    private IGrabbable _grabbable;
+    private Contraption _contraption;
     private Vector3Int _cubeGridPosition = Vector3Int.zero;
     private Rigidbody _grabbedRigidbody;
     private SpringForceHandler _springForceHandler;
@@ -16,10 +17,10 @@ public class GrabbableHandler : MonoBehaviour
         _springForceHandler = GetComponent<SpringForceHandler>();
     }
 
-    public void GrabObject(IGrabbable grabbable, Vector3Int cubeGridPosition)
+    public void GrabObject(Contraption contraption, Vector3Int cubeGridPosition)
     {
-        _grabbable = grabbable;
-        _grabbedRigidbody = grabbable.GetRigidbody();
+        _contraption = contraption;
+        _grabbedRigidbody = contraption.GetComponent<Rigidbody>();
         _cubeGridPosition = cubeGridPosition;
 
         _grabbedRigidbody.useGravity = false;
@@ -37,7 +38,7 @@ public class GrabbableHandler : MonoBehaviour
         _grabbedRigidbody.angularDrag = 0.05f;
         _grabbedRigidbody.gameObject.layer = LayerMask.NameToLayer("PickUp Passive");
 
-        _grabbable = null;
+        _contraption = null;
         _grabbedRigidbody = null;
         _cubeGridPosition = Vector3Int.zero;
     }
