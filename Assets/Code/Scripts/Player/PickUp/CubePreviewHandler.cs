@@ -1,3 +1,4 @@
+using Project.Contraption;
 using UnityEngine;
 
 public class CubePreviewHandler : MonoBehaviour
@@ -6,7 +7,7 @@ public class CubePreviewHandler : MonoBehaviour
     public float CubeSize = 1f;
 
     private GameObject _currentCubePreview = null;
-    private Core _currentCore = null;
+    private Cube _currentCore = null;
 
     public void HandlePreview(Transform playerCamera, float pickUpDistance, LayerMask pickUpLayer)
     {
@@ -17,7 +18,7 @@ public class CubePreviewHandler : MonoBehaviour
             return;
         }
 
-        if (!hit.transform.TryGetComponent(out Core core))
+        if (!hit.transform.TryGetComponent(out Cube core))
         {
             DisableCube();
             return;

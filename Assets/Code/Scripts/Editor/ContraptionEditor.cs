@@ -87,7 +87,7 @@ public class ContraptionEditor : Editor
         EditorGUI.BeginChangeCheck();
 
         // We use Euler angles to modify the current rotation visually in the editor
-        Quaternion rotation = Quaternion.Euler(axis * (int)currentAngle * 90f); // Convert to degrees
+        Quaternion rotation = Quaternion.Euler((int)currentAngle * 90f * axis); // Convert to degrees
         Quaternion newRotation = Handles.Disc(rotation, position, axis, Constants.CUBE_SIZE, true, 15f); // 15 degrees snapping for visual handle
 
         if (EditorGUI.EndChangeCheck())

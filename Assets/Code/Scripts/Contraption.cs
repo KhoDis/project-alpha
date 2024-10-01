@@ -26,15 +26,10 @@ namespace Project.Contraption
         {   
             SetCubeGridPositions();
 
-            FillGrid();
-
-            if (Cubes.Count == 0)
-            {
-                throw new System.Exception("Contraption has no cubes");
-            }
+            FillAndValidateGrid();
         }
 
-        private void FillGrid()
+        private void FillAndValidateGrid()
         {
             foreach (Transform child in transform)
             {
@@ -47,25 +42,28 @@ namespace Project.Contraption
                     Cubes[cube.GridPosition] = cube;
                 }
             }
+
+            if (Cubes.Count == 0)
+            {
+                throw new System.Exception("Contraption has no cubes");
+            }
         }
 
         // Method to calculate and set grid positions (to be called in the editor script)
         public void SetCubeGridPositions()
         {
-            foreach (Transform child in transform)
+            foreach (Cube cube in GetComponentsInChildren<Cube>())
             {
-                if (child.TryGetComponent(out Cube cube))
-                {
-                    // Set grid position
-                    Vector3 localPos = child.localPosition;
-                    Vector3Int gridPos = Vector3Int.RoundToInt(localPos / Constants.CUBE_SIZE);
-                    cube.GridPosition = gridPos;
-                    Debug.Log("Calculated Position: " + gridPos);
+                Vector3Int gridPos = CalculateGridPosition(cube.transform.localPosition);
+                cube.GridPosition = gridPos;
 
-                    // Update local position
-                    child.localPosition = (Vector3)gridPos * Constants.CUBE_SIZE;
-                }
+                cube.transform.localPosition = (Vector3)gridPos * Constants.CUBE_SIZE;
             }
+        }
+
+        private Vector3Int CalculateGridPosition(Vector3 localPos)
+        {
+            return Vector3Int.RoundToInt(localPos / Constants.CUBE_SIZE);
         }
     }
 }

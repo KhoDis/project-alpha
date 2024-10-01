@@ -16,24 +16,19 @@ namespace Project.Contraption
         Left = 1 << 4, // 010000
         Right = 1 << 5  // 100000
     }
-
-    public readonly struct FaceMask
+    public struct FaceMask
     {
-        private readonly byte value;
+        private byte value;
 
-        public FaceMask(byte value)
-            => this.value = value;
+        public FaceMask(byte value) => this.value = value;
 
-        public readonly bool Contains(CubeFace face)
-            => (value & (byte)face) != 0;
+        public static readonly FaceMask All = new(byte.MaxValue);
 
-        public void Add(CubeFace face)
-            => new FaceMask((byte)(value | (byte)face));
+        public readonly bool Contains(CubeFace face) => (value & (byte)face) != 0;
 
-        public void Remove(CubeFace face)
-            => new FaceMask((byte)(value & ~(byte)face));
+        public void Add(CubeFace face) => value |= (byte)face;
 
-        public static readonly FaceMask All = new(0xFF);
+        public void Remove(CubeFace face) => value &= (byte)~face;
     }
 
     public enum RotationAngle
