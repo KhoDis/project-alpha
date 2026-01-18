@@ -9,10 +9,10 @@ public class CubePreviewHandler : MonoBehaviour
     private GameObject _currentCubePreview = null;
     private Cube _currentCore = null;
 
-    public void HandlePreview(Transform playerCamera, float pickUpDistance, LayerMask pickUpLayer)
+    public void HandlePreview(Transform playerCamera, float pickUpDistance, LayerMask hitLayer)
     {
         // If the raycast hits nothing, disable the cube preview
-        if (!Physics.Raycast(playerCamera.position, playerCamera.forward, out RaycastHit hit, pickUpDistance, pickUpLayer))
+        if (!Physics.Raycast(playerCamera.position, playerCamera.forward, out RaycastHit hit, pickUpDistance, hitLayer))
         {
             DisableCube();
             return;
